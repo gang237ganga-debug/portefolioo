@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arold Kenfack — Graphiste &amp; Développeur</title>
+  <meta name="description"
+    content="Portfolio d'Arold Kenfack, graphiste et développeur en formation (Génie Logiciel) à Yaoundé, Cameroun.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FBFBF9;
+      --paper-raised: #FFFFFF;
+      --ink: #15171C;
+      --ink-soft: #5B5E66;
+      --line: #E8E6E0;
+      --accent: #F1820E;
+      --accent-tint: #FDEEDC;
+      --accent-ink: #8A4906;
+      --mambo: #232F73;
+      --mambo-tint: #ECEEF7;
+      --afripaire: #6E5A2E;
+      --afripaire-tint: #F2EFE6;
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 28px;
+      --maxw: 1180px;
+      --ease: cubic-bezier(.16, .8, .24, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      line-height: 1.08;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 48px);
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: 12px;
+      top: -60px;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      z-index: 200;
+      transition: top .2s var(--ease);
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* ---------- NAV ---------- */
+    header.site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(251, 251, 249, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 17px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      display: flex;
+      gap: 3px;
+    }
+
+    .brand-mark span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .brand-mark span:nth-child(1) {
+      background: var(--accent);
+    }
+
+    .brand-mark span:nth-child(2) {
+      background: var(--mambo);
+    }
+
+    .brand-mark span:nth-child(3) {
+      background: var(--afripaire);
+    }
+
+    nav.nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 2.4vw, 36px);
+    }
+
+    nav.nav-links a {
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      padding: 6px 2px;
+      position: relative;
+    }
+
+    nav.nav-links a:hover {
+      color: var(--ink);
+    }
+
+    nav.nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .25s var(--ease);
+    }
+
+    nav.nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 14.5px;
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform .2s var(--ease), background .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--line);
+      color: var(--ink);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .menu-toggle span,
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      content: "";
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: var(--ink);
+      position: relative;
+      transition: transform .2s var(--ease), opacity .2s var(--ease);
+    }
+
+    .menu-toggle span::before {
+      position: absolute;
+      top: -6px;
+    }
+
+    .menu-toggle span::after {
+      position: absolute;
+      top: 6px;
+    }
+
+    header.site-nav.open .menu-toggle span {
+      background: transparent;
+    }
+
+    header.site-nav.open .menu-toggle span::before {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    header.site-nav.open .menu-toggle span::after {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    /* ---------- MAIN LAYOUT ---------- */
+    main {
+      display: block;
+    }
+
+    section {
+      padding: clamp(64px, 9vw, 120px) 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: clamp(36px, 5vw, 56px);
+      max-width: 640px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(28px, 3.4vw, 40px);
+    }
+
+    .section-head .lede {
+      color: var(--ink-soft);
+      font-size: 16.5px;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      padding-top: clamp(56px, 8vw, 96px);
+      padding-bottom: clamp(48px, 7vw, 88px);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(32px, 5vw, 64px);
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5.2vw, 60px);
+      margin-top: 18px;
+    }
+
+    .hero-sub {
+      margin-top: 22px;
+      font-size: 17.5px;
+      color: var(--ink-soft);
+      max-width: 52ch;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+
+    .brand-strip {
+      margin-top: 44px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .brand-strip-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .brand-dots {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .brand-dots div {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .brand-dots i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .portrait-wrap {
+      position: relative;
+      justify-self: center;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .portrait-frame {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--ink);
+      aspect-ratio: 1/1;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .crop-mark {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-color: var(--accent);
+      z-index: 5;
+    }
+
+    .crop-mark.tl {
+      top: -11px;
+      left: -11px;
+      border-top: 2.5px solid;
+      border-left: 2.5px solid;
+    }
+
+    .crop-mark.tr {
+      top: -11px;
+      right: -11px;
+      border-top: 2.5px solid;
+      border-right: 2.5px solid;
+    }
+
+    .crop-mark.bl {
+      bottom: -11px;
+      left: -11px;
+      border-bottom: 2.5px solid;
+      border-left: 2.5px solid;
+    }
+
+    .crop-mark.br {
+      bottom: -11px;
+      right: -11px;
+      border-bottom: 2.5px solid;
+      border-right: 2.5px solid;
+    }
+
+    .portrait-tag {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background: rgba(21, 23, 28, 0.72);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      padding: 7px 12px;
+      border-radius: 999px;
+    }
+
+    /* ---------- ABOUT ---------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(32px, 5vw, 72px);
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--ink-soft);
+      font-size: 16.5px;
+      margin-bottom: 16px;
+    }
+
+    .about-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-text strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .skill-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 20px 18px;
+      background: var(--paper-raised);
+      transition: border-color .2s var(--ease), transform .2s var(--ease);
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .skill-card .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-ink);
+      background: var(--accent-tint);
+      padding: 4px 9px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    .skill-card h3 {
+      font-size: 16.5px;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      margin-bottom: 6px;
+    }
+
+    .skill-card p {
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    /* ---------- PROJECTS ---------- */
+    .project {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--paper-raised);
+      margin-bottom: 28px;
+    }
+
+    .project:last-child {
+      margin-bottom: 0;
+    }
+
+    .project-board {
+      position: relative;
+      padding: clamp(28px, 5vw, 52px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      min-height: 260px;
+    }
+
+    .project-board.mambo {
+      background: var(--mambo-tint);
+    }
+
+    .project-board.marque {
+      background: var(--accent-tint);
+    }
+
+    .project-board.afripaire {
+      background: var(--afripaire-tint);
+    }
+
+    .project-board .crop-mark {
+      border-color: currentColor;
+      opacity: 0.35;
+    }
+
+    .project-board.mambo .crop-mark {
+      color: var(--mambo);
+    }
+
+    .project-board.marque .crop-mark {
+      color: var(--accent-ink);
+    }
+
+    .project-board.afripaire .crop-mark {
+      color: var(--afripaire);
+    }
+
+    .art-tile {
+      background: var(--paper-raised);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      box-shadow: 0 18px 40px -22px rgba(21, 23, 28, 0.35);
+    }
+
+    .art-tile img {
+      display: block;
+      border-radius: 5px;
+    }
+
+    .art-tile.tall img {
+      height: min(46vw, 340px);
+      width: auto;
+      max-width: 100%;
+      object-fit: cover;
+    }
+
+    .art-tile.wide img {
+      width: min(80vw, 420px);
+      height: auto;
+    }
+
+    .art-tile.square img {
+      width: min(80vw, 420px);
+      height: auto;
+    }
+
+    .project-meta {
+      padding: clamp(24px, 4vw, 36px);
+      display: flex;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .project-meta-left {
+      max-width: 56ch;
+    }
+
+    .project-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      color: var(--ink-soft);
+    }
+
+    .project-chip i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .project-meta h3 {
+      font-size: clamp(21px, 2.4vw, 26px);
+      margin-bottom: 10px;
+    }
+
+    .project-meta p {
+      color: var(--ink-soft);
+      font-size: 15.5px;
+    }
+
+    .project-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      max-width: 260px;
+    }
+
+    .project-tags span {
+      font-size: 12.5px;
+      font-weight: 500;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    /* ---------- CONTACT ---------- */
+    .contact-panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: clamp(36px, 6vw, 64px);
+      background: linear-gradient(135deg, var(--accent-tint) 0%, var(--paper-raised) 55%);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .contact-panel h2 {
+      font-size: clamp(26px, 3.6vw, 38px);
+    }
+
+    .contact-panel .lede {
+      color: var(--ink-soft);
+      margin-top: 14px;
+      font-size: 16.5px;
+      max-width: 44ch;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      padding: 16px 18px;
+      background: var(--paper-raised);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      transition: border-color .2s var(--ease), transform .2s var(--ease);
+    }
+
+    .contact-link:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .contact-link .ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--accent-tint);
+      color: var(--accent-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-link .label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .contact-link .value {
+      font-weight: 600;
+      font-size: 15.5px;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 32px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-inner p {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+
+    .footer-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      letter-spacing: 0.06em;
+    }
+
+    /* ---------- REVEAL ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .7s var(--ease), transform .7s var(--ease);
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width:900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait-wrap {
+        max-width: 280px;
+        order: -1;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width:760px) {
+      nav.nav-links {
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 8px clamp(20px, 4vw, 48px) 18px;
+        transform: translateY(-8px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .2s var(--ease), transform .2s var(--ease);
+      }
+
+      nav.nav-links a {
+        padding: 12px 0;
+        width: 100%;
+      }
+
+      header.site-nav.open nav.nav-links {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-cta .btn-ghost-desktop {
+        display: none;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-meta {
+        flex-direction: column;
+      }
+
+      .project-tags {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width:480px) {
+      .hero-cta {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-cta .btn {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <a href="#main" class="skip-link">Aller au contenu</a>
+
+  <header class="site-nav" id="siteNav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        Arold Kenfack
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#accueil">Accueil</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#projets">Projets</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="#contact" class="btn btn-ghost btn-ghost-desktop">Me contacter</a>
+        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks"
+          aria-label="Ouvrir le menu">
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" id="accueil" aria-label="Présentation">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Graphiste &amp; développeur — Yaoundé, Cameroun</p>
+          <h1>Je donne une identité<br>visuelle à vos idées.</h1>
+          <p class="hero-sub">Étudiant en Génie Logiciel, je conçois des visuels de marque qui marquent les esprits —
+            affiches, bannières et identités produit — tout en construisant, en parallèle, mes compétences en réseau,
+            cybersécurité et prompt engineering.</p>
+          <div class="hero-cta">
+            <a href="#projets" class="btn btn-primary">Voir mes projets</a>
+            <a href="#contact" class="btn btn-ghost">Me contacter</a>
+          </div>
+          <div class="brand-strip">
+            <span class="brand-strip-label">Univers de marques explorés</span>
+            <div class="brand-dots">
+              <div><i style="background:var(--mambo)"></i>Mambo — Chocolat</div>
+              <div><i style="background:var(--accent)"></i>LA MARQUE SARL</div>
+              <div><i style="background:var(--afripaire)"></i>AfriPaire — Chaussures</div>
+            </div>
+          </div>
+        </div>
+        <div class="portrait-wrap">
+          <div class="portrait-frame">
+            <span class="crop-mark tl"></span>
+            <span class="crop-mark tr"></span>
+            <span class="crop-mark bl"></span>
+            <span class="crop-mark br"></span>
+            <img src="./WhatsApp Image 2026-07-28 at 23.39.34.jpeg"
+              alt="Portrait d'Arold Kenfack, graphiste et développeur">
+            <span class="portrait-tag">Yaoundé · 2026</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / PARCOURS -->
+    <section id="parcours" aria-label="Parcours">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Parcours</p>
+          <h2>Étudiant en Génie Logiciel,<br>en formation continue</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>Actuellement <strong>étudiant en Génie Logiciel</strong>, je construis mon profil à la croisée de deux
+              mondes : celui de la création visuelle et celui du développement technique. Cette double approche me
+              permet de concevoir des visuels de marque à la fois <strong>esthétiques et pensés pour être
+                diffusés</strong> — affiches, bannières produit, supports de communication.</p>
+            <p>En parallèle du design graphique, je renforce activement mes compétences dans quatre domaines qui
+              façonneront la suite de mon parcours d'ingénieur.</p>
+          </div>
+          <div class="skills-grid reveal">
+            <div class="skill-card">
+              <span class="tag">01 · Réseau</span>
+              <h3>Réseau &amp; infrastructures</h3>
+              <p>Configuration et dépannage de liaisons WAN, routage, topologies.</p>
+            </div>
+            <div class="skill-card">
+              <span class="tag">02 · Design</span>
+              <h3>Design graphique</h3>
+              <p>Identité visuelle, affiches et supports publicitaires.</p>
+            </div>
+            <div class="skill-card">
+              <span class="tag">03 · Sécurité</span>
+              <h3>Cybersécurité</h3>
+              <p>Bonnes pratiques, sécurité des réseaux et des systèmes.</p>
+            </div>
+            <div class="skill-card">
+              <span class="tag">04 · IA</span>
+              <h3>Prompt engineering</h3>
+              <p>Conception de prompts pour des usages concrets avec l'IA générative.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projets" aria-label="Projets">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Projets</p>
+          <h2>Une sélection de créations</h2>
+          <p class="lede">Trois univers de marque, trois manières de raconter une histoire visuelle.</p>
+        </div>
+
+        <!-- Project 1 : Mambo -->
+        <article class="project reveal">
+          <div class="project-board mambo">
+            <span class="crop-mark tl"></span><span class="crop-mark tr"></span>
+            <span class="crop-mark bl"></span><span class="crop-mark br"></span>
+            <div class="art-tile tall">
+              <img src="./mamabo.jpg"
+                alt="Affiche publicitaire Mambo mettant en scène des tablettes de chocolat en forme de croix, entourées d'anges et de pétales de rose">
+            </div>
+            <div class="art-tile wide">
+              <img src="./Sans titre-1.jpg"
+                alt="Bannière produit Mambo présentant la composition (cacao, lait, huile) et le positionnement de la marque depuis 1996">
+            </div>
+          </div>
+          <div class="project-meta">
+            <div class="project-meta-left">
+              <span class="project-chip"><i style="background:var(--mambo)"></i>Mambo — Chocolat</span>
+              <h3>Chocolat 100&nbsp;% camerounais</h3>
+              <p>Création de visuels publicitaires pour Mambo, marque camerounaise de production de cacao : une bannière
+                produit détaillant la composition, et une affiche vitrine mettant en scène le chocolat dans un univers
+                évocateur, au service de l'image de la marque depuis 1996.</p>
+            </div>
+            <div class="project-tags">
+              <span>Design graphique</span>
+              <span>Identité visuelle</span>
+              <span>Publicité</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 : Soutenance -->
+        <article class="project reveal">
+          <div class="project-board marque">
+            <span class="crop-mark tl"></span><span class="crop-mark tr"></span>
+            <span class="crop-mark bl"></span><span class="crop-mark br"></span>
+            <div class="art-tile square">
+              <img src="./afficheStage.jpg"
+                alt="Affiche de soutenance de stage d'Arold Kenfack chez LA MARQUE SARL, filière Génie Logiciel">
+            </div>
+          </div>
+          <div class="project-meta">
+            <div class="project-meta-left">
+              <span class="project-chip"><i style="background:var(--accent)"></i>LA MARQUE SARL — Soutenance</span>
+              <h3>Affiche de soutenance de stage</h3>
+              <p>Conception de l'affiche annonçant ma propre soutenance de fin de stage chez LA MARQUE SARL, portant sur
+                la conception et la réalisation d'une plateforme de gestion des associations de jeunes entrepreneurs —
+                le cas de la LEKIE.</p>
+            </div>
+            <div class="project-tags">
+              <span>Design graphique</span>
+              <span>Mise en page</span>
+              <span>Communication</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 : AfriPaire -->
+        <article class="project reveal">
+          <div class="project-board afripaire">
+            <span class="crop-mark tl"></span><span class="crop-mark tr"></span>
+            <span class="crop-mark bl"></span><span class="crop-mark br"></span>
+            <div class="art-tile square">
+              <img src="./Sans titre-2.jpg"
+                alt="Affiche publicitaire AfriPaire pour une paire de chaussures homme, avec le slogan « La paire qui fait trembler des cœurs »">
+            </div>
+          </div>
+          <div class="project-meta">
+            <div class="project-meta-left">
+              <span class="project-chip"><i style="background:var(--afripaire)"></i>AfriPaire — Chaussures</span>
+              <h3>AfriPaire — Paire Hommes</h3>
+              <p>Visuel publicitaire pour AfriPaire, marque de chaussures, pensé pour marquer les esprits : mise en
+                scène produit forte, signature percutante et identité de marque affirmée.</p>
+            </div>
+            <div class="project-tags">
+              <span>Design graphique</span>
+              <span>Publicité</span>
+              <span>Direction artistique</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-label="Contact">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2>Discutons de<br>votre projet</h2>
+            <p class="lede">Une identité à construire, une affiche à concevoir, un visuel à faire vivre ? Écrivez-moi ou
+              appelez-moi directement.</p>
+          </div>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:kenfackarold1@gmail.com">
+              <span class="ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16v16H4z" opacity="0" />
+                  <path d="m3 6 9 6 9-6" />
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                </svg>
+              </span>
+              <span>
+                <span class="label">Email</span>
+                <span class="value">kenfackarold1@gmail.com</span>
+              </span>
+            </a>
+            <a class="contact-link" href="tel:+237697553645">
+              <span class="ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </span>
+              <span>
+                <span class="label">Téléphone</span>
+                <span class="value">+237 697 553 645</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© 2026 Arold Kenfack — Graphiste &amp; Développeur.</p>
+      <span class="footer-tag">GÉNIE LOGICIEL · YAOUNDÉ, CAMEROUN</span>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const nav = document.getElementById('siteNav');
+    const toggle = document.getElementById('menuToggle');
+    toggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+    document.getElementById('navLinks').addEventListener('click', (e) => {
+      if (e.target.tagName === 'A') {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      revealEls.forEach(el => io.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('in'));
+    }
+  </script>
+
+</body>
+
+</html>
